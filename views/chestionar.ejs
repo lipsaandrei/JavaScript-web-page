@@ -1,11 +1,16 @@
-let intrebari = [
-    {
-        intrebare: "Care este capitala României?",
-        variante: [
-            { text: "București", corect: true },
-            { text: "Cluj-Napoca", corect: false },
-            { text: "Timișoara", corect: false },
-            { text: "Iași", corect: false }
-        ]
-    }
-];
+<form action="/rezultat-chestionar" method="POST">
+    <% intrebari.forEach((intrebare, index) => { %>
+        <fieldset class="intrebare">
+            <legend><%= intrebare.intrebare %></legend>
+            <% intrebare.variante.forEach((varianta, idx) => { %>
+                <label>
+                    <input type="radio" name="intrebare-<%= index %>" value="<%= varianta %>" required>
+                    <%= varianta %>
+                </label>
+            <% }); %>
+        </fieldset>
+    <% }); %>
+    <div class="form-footer">
+        <button type="submit">Trimite</button>
+    </div>
+</form>

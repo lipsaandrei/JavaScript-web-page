@@ -3,61 +3,27 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Piese Auto</title>
-    <link rel="stylesheet" type="text/css" href="css/stil.css">
-    <script>
-        function schimbaContinut(resursa, jsFisier, jsFunctie) {
-            var xhttp = new XMLHttpRequest();
-            xhttp.onload = function () {
-                document.getElementById("continut").innerHTML = this.responseText;
-
-                if (jsFisier) {
-                    var elementScript = document.createElement('script');
-                    elementScript.onload = function () {
-                        console.log("hello");
-                        if (jsFunctie) {
-                            window[jsFunctie]();
-                        }
-                    };
-                    elementScript.src = jsFisier;
-                    document.head.appendChild(elementScript);
-                } else {
-                    if (jsFunctie) {
-                        window[jsFunctie]();
-                    }
-                }
-            };
-            xhttp.open("GET", resursa + ".html", true);
-            xhttp.send();
-        }
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plante Medicinale</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 
-<body onload="schimbaContinut('acasa')">
+<body>
     <header id="page_header">
         <div class="header-content">
-            <h1>Piese Auto</h1>
-            <h2>Magazin online unde găsești tot ce dorești!</h2>
+            <h1>Plante Medicinale</h1>
+            <h2>Descoperă beneficiile plantelor medicinale</h2>
         </div>
-        <nav class="navbar">
-            <a onclick="schimbaContinut('acasa')">Acasă</a>
-            <a onclick="schimbaContinut('inregistreaza', 'js/inregistrare.js', 'init')">Înregistrează</a>
-            <a onclick="schimbaContinut('video')">Video</a>
-            <a onclick="schimbaContinut('despre')">Despre</a>
-            <a onclick="schimbaContinut('desen')">Desen</a>
-            <a onclick="schimbaContinut('invat', 'js/script.js', 'initInvatare')">Învăț</a>
-            <a onclick="schimbaContinut('persoane', 'js/persoane.js', 'incarcaPersoane')">Persoane</a>
-            <a onclick="schimbaContinut('verifica', 'js/verifica.js', 'verificaUtilizator')">Verifică</a>
-            <a onclick="schimbaContinut('cumparaturi', 'js/cumparaturi.js', 'initCumparaturi')">Cumpărături</a>
+            
         </nav>
     </header>
 
     <main id="continut">
-
+        <%- body %>
     </main>
 
     <footer>
-        © 2025. Piese auto
+        © 2025. Plante Medicinale. Toate drepturile rezervate.
     </footer>
 </body>
 
