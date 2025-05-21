@@ -3,6 +3,14 @@ const expressLayouts = require('express-ejs-layouts');
 const bodyParser = require('body-parser')
 const app = express();
 const port = 6789;
+const session = require('express-session');
+const cookieParser=require('cookie-parser');
+app.use(cookieParser());
+app.use(session({
+    secret: 'cheie-secreta',
+    resave: false,
+    saveUninitialized: true
+}));
 // directorul 'views' va conține fișierele .ejs (html + js executat la server)
 app.set('view engine', 'ejs');
 // suport pentru layout-uri - implicit fișierul care reprezintă template-ul site-ului este views / layout.ejs
@@ -17,7 +25,20 @@ app.use(bodyParser.urlencoded({ extended: true }));
 // proprietățile obiectului Request - req - https://expressjs.com/en/api.html#req
 // proprietățile obiectului Response - res - https://expressjs.com/en/api.html#res
 app.get('/', (req, res) => {
-    res.render('index');
+    res.render('index', { utilizator: req.session.utilizator });
+});
+
+app.post('/', (req, res) => {
+    if (req.body.utilizator) {
+        req.session.utilizator = req.body.utilizator;
+    }
+    res.redirect('/');
+});
+
+app.get('/delogare', (req, res) => {
+    req.session.destroy(() => {
+        res.redirect('/');
+    });
 });
 
 app.get('/autentificare', (req, res) => {
@@ -26,12 +47,8 @@ app.get('/autentificare', (req, res) => {
 
 app.post('/verificare-autentificare', (req, res) => {
     const { utilizator, parola } = req.body;
-
-    if (utilizator === 'admin' && parola === 'parola123') {
-        res.send('Autentificare reușită!');
-    } else {
-        res.send('Utilizator sau parolă incorecte.');
-    }
+    res.render('verificare-autentificare', { utilizator, parola });
+    res.cookie('utilizator', utilizator, { httpOnly: true });
 });
 
 // la accesarea din browser adresei http://localhost:6789/chestionar se va apela funcția specificată

@@ -1,3 +1,6 @@
+<% if (typeof mesaj !== 'undefined') { %>
+    <p style="color:red;"><%= mesaj %></p>
+<% } %>
 <h2>Formular de autentificare</h2>
 <form action="/verificare-autentificare" method="POST">
     <label for="utilizator">Utilizator:</label>

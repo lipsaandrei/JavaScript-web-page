@@ -1,2 +1,10 @@
-<h2>Bun venit! Pentru a completa chestionarul, este necesar mai întâi să vă logați.</h2>
-<p><a href="/autentificare">Autentificare</a></p>
+<% if (utilizator) { %>
+    <p>Bun venit <%= utilizator %>!</p>
+    <p>
+        <a href="/chestionar">Completează chestionarul</a>
+    </p>
+    <a href="/delogare">Delogare</a>
+<% } else { %>
+    <h2>Bun venit! Pentru a completa chestionarul, este necesar mai întâi să vă logați.</h2>
+    <p><a href="/autentificare">Autentificare</a></p>
+<% } %>

@@ -1,0 +1,10 @@
+<% if (utilizator === 'admin' && parola === 'parola123') { %>
+    <h2>Autentificare reușită!</h2>
+    <form method="post" action="/">
+        <input type="hidden" name="utilizator" value="<%= utilizator %>">
+        <button type="submit">Mergi la pagina principală</button>
+    </form>
+<% } else { %>
+    <h2 style="color:red;">Utilizator sau parolă incorecte.</h2>
+    <a href="/autentificare">Înapoi la autentificare</a>
+<% } %>
