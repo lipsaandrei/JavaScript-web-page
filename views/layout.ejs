@@ -10,13 +10,33 @@
 
 <body>
     <header id="page_header">
-        <div class="header-content">
-            <h1>Plante Medicinale</h1>
-            <h2>Descoperă beneficiile plantelor medicinale</h2>
-        </div>
+    <div class="header-content">
+        <h1>Plante Medicinale</h1>
+        <h2>Descoperă beneficiile plantelor medicinale</h2>
+    </div>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="/">Acasă</a></li>
+            <li><a href="/chestionar">Chestionar</a></li>
+            <li><a href="/vizualizare-cos">Coș de cumpărături</a></li>
+            <li><a href="/admin">Administrator</a></li>
+
+            <% if (!utilizator) { %>
+                <li><a href="/autentificare">Autentificare</a></li>
+            <% } %>
+        </ul>
+    </nav>
+
+    <% if (utilizator) { %>
+        <div class="autentificare-info">
+            Autentificat ca <strong><%= utilizator.prenume %> <%= utilizator.nume %></strong> |
+            <a href="/delogare">Delogare</a>
             
-        </nav>
+        </div>
+    <% } %>
     </header>
+
 
     <main id="continut">
         <%- body %>

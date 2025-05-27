@@ -1,10 +1,38 @@
+<h2>Bine ai venit pe site-ul nostru!</h2>
+
 <% if (utilizator) { %>
-    <p>Bun venit <%= utilizator %>!</p>
-    <p>
-        <a href="/chestionar">Completează chestionarul</a>
-    </p>
-    <a href="/delogare">Delogare</a>
-<% } else { %>
-    <h2>Bun venit! Pentru a completa chestionarul, este necesar mai întâi să vă logați.</h2>
-    <p><a href="/autentificare">Autentificare</a></p>
-<% } %>
+    
+
+    <p><a href="/chestionar">Completează chestionarul</a></p>
+
+    <form action="/creare-bd" method="get" style="display:inline;">
+        <button type="submit">Creare BD</button>
+    </form>
+
+    <form action="/inserarebd" method="get" style="display:inline;">
+        <button type="submit">Încarcare BD</button>
+    </form>
+
+    <% if (produse && produse.length> 0) { %>
+        <h2>Produse disponibile</h2>
+        <ul>
+            <% produse.forEach(p=> { %>
+                <li>
+                    <strong><%= p.nume %></strong> - <%= p.pret %> lei
+                        <form action="/adaugare_cos" method="POST" style="display:inline;">
+                            <input type="hidden" name="id" value="<%= p.id %>">
+                            <button type="submit">Adaugă în coș</button>
+                        </form>
+                </li>
+                <% }) %>
+        </ul>
+        <% } 
+        else { %>
+            <p>Momentan nu există produse disponibile.</p>
+            <% } %>
+
+            <% } 
+    else { %>
+        <p>Nu ești autentificat.</p>
+        <p><a href="/autentificare"><button>Autentificare</button></a></p>
+    <% } %>

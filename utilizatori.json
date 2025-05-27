@@ -1,0 +1,16 @@
+[
+  {
+    "utilizator": "andrei2003",
+    "parola": "parola123",
+    "nume": "Lipsa",
+    "prenume": "Andrei",
+    "rol": "ADMIN"
+  },
+  {
+    "utilizator": "maria.ionescu",
+    "parola": "parola1234",
+    "nume": "Ionescu",
+    "prenume": "Maria",
+    "rol": "USER"
+  }
+]
